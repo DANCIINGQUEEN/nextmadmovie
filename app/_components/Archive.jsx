@@ -169,7 +169,6 @@ export default function Archive({ playlists, offline }) {
           </select>
         </label>
         <Link className="settings-link" href="/welcome">시작 화면 보기 <ArrowUpRight size={16} /></Link>
-        <Link className="settings-link" href="/upload">영상 등록 <ArrowUpRight size={16} /></Link>
       </CenteredDialog>
     </div>
   );
