@@ -135,8 +135,8 @@ button {
 .icon-button {
   display: grid;
   place-items: center;
-  width: 38px;
-  height: 38px;
+  width: 44px;
+  height: 44px;
   border-radius: 50%;
   background: transparent;
   color: #777984;
@@ -148,58 +148,7 @@ button {
 .archive-main {
   max-width: 824px;
   margin: 0 auto;
-  padding: 0 24px;
-}
-.archive-intro {
-  text-align: center;
-  padding: 70px 0 49px;
-}
-.eyebrow {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
-  font-size: 10px;
-  letter-spacing: 2.2px;
-  font-weight: 600;
-  color: #96929e;
-}
-.eyebrow>span {
-  width: 5px;
-  height: 5px;
-  border-radius: 50%;
-  background: #d4a7c2;
-}
-.archive-intro h1 {
-  font-size: 38px;
-  font-weight: 650;
-  letter-spacing: -1.9px;
-  margin: 21px 0 17px;
-  line-height: 1.35;
-}
-.archive-intro h1 span {
-  background: linear-gradient(100deg,#bb87a7,#86a9ce);
-  background-clip: text;
-  color: transparent;
-}
-.archive-intro p {
-  font-size: 13px;
-  color: #90909b;
-  line-height: 1.9;
-  margin: 0;
-}
-.mobile-break {
-  display: none;
-}
-.intro-note {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  gap: 7px;
-  font-size: 8px;
-  letter-spacing: 1.5px;
-  color: #a7a7b0;
-  margin-top: 27px;
+  padding: 28px 24px 32px;
 }
 .list-toolbar {
   display: flex;
@@ -266,19 +215,6 @@ button {
   letter-spacing: .25px;
   color: #8e909a;
 }
-.latest-badge {
-  font-size: 7px;
-  letter-spacing: 1px;
-  color: #a397af;
-  background: #f5f0f7;
-  padding: 4px 6px;
-  border-radius: 4px;
-}
-.video-count {
-  margin-left: auto;
-  color: #b0b1bb;
-  font-size: 9px;
-}
 .video-collection {
   display: flex;
   flex-wrap: wrap;
@@ -294,17 +230,21 @@ button {
   max-width: 100%;
   border-radius: 10px;
   padding: 11px 16px;
-  font-size: 12px;
-  line-height: 1.4;
-  white-space: nowrap;
+  min-height: 44px;
+  align-items: center;
+  font-size: 13px;
+  line-height: 1.45;
+  text-align: left;
   transition: transform .18s,filter .18s;
   background: #f4f4f6;
   color: #71717e;
 }
 .video-pill span {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
   overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
+  overflow-wrap: anywhere;
 }
 .video-pill:hover {
   transform: translateY(-2px);
@@ -345,20 +285,6 @@ button {
 .pagination button:not(:disabled):not([aria-current]):hover {
   background: #eeeff3;
 }
-.site-footer {
-  border-top: 1px solid #e9e9ef;
-  display: flex;
-  justify-content: space-between;
-  padding: 25px 0 35px;
-  font-size: 9px;
-  color: #a9a9b2;
-}
-.site-footer a {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  font-size: 11px;
-}
 .search-field {
   display: flex;
   align-items: center;
@@ -376,8 +302,12 @@ button {
   border: 0;
   padding: 12px;
   color: #444;
-  font-size: 13px;
+  font-size: 16px;
   outline: none;
+}
+.search-field:focus-within {
+  border-color: #805bc4;
+  box-shadow: 0 0 0 2px #805bc426;
 }
 .archive-notice {
   font-size: 11px;
@@ -395,9 +325,6 @@ button {
 }
 .empty-state h2 {
   font-size: 18px;
-}
-.empty-state p {
-  font-size: 13px;
 }
 .empty-state button {
   margin-top: 15px;
@@ -521,11 +448,6 @@ button {
 .welcome-content h1 span {
   color: #c89dbb;
 }
-.welcome-content p {
-  font-size: 14px;
-  line-height: 2;
-  color: #93939f;
-}
 .start-button {
   display: inline-flex;
   align-items: center;
@@ -536,13 +458,6 @@ button {
   border-radius: 30px;
   font-size: 13px;
   margin-top: 26px;
-}
-.welcome-footer {
-  position: absolute;
-  bottom: 35px;
-  font-size: 8px;
-  letter-spacing: 2px;
-  color: #aaa;
 }
 @media(max-width:600px) {
   .site-header {
@@ -558,24 +473,7 @@ button {
     gap: 2px;
   }
   .archive-main {
-    padding: 0 19px;
-  }
-  .archive-intro {
-    padding: 49px 0 36px;
-  }
-  .archive-intro h1 {
-    font-size: 29px;
-    letter-spacing: -1.5px;
-  }
-  .archive-intro p {
-    font-size: 12px;
-  }
-  .mobile-break {
-    display: block;
-  }
-  .intro-note {
-    font-size: 7px;
-    margin-top: 22px;
+    padding: 20px 19px 24px;
   }
   .date-card {
     padding: 19px 17px 21px;
@@ -586,7 +484,7 @@ button {
     padding-top: 21px;
   }
   .video-pill {
-    font-size: 11px;
+    font-size: 13px;
     padding: 10px 13px;
   }
   .filter-tabs button {
@@ -597,7 +495,7 @@ button {
     padding: 8px 9px;
   }
   .archive-total {
-    font-size: 9px;
+    font-size: 11px;
   }
   .date-card-top {
     font-size: 10px;
@@ -615,9 +513,6 @@ button {
   .modal-close {
     right: 10px;
     top: 12px;
-  }
-  .site-footer {
-    font-size: 8px;
   }
   .welcome-content h1 {
     font-size: 43px;

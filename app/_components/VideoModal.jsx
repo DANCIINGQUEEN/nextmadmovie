@@ -27,6 +27,6 @@ export default function VideoModal({
   onClose
 }) {
   const id = video ? getVideoId(video.link) : null;
-  return <CenteredDialog open={!!video} onClose={onClose} title={video?.title} className="video-modal">{video && <><p className="modal-meta">{formatDate(video.date)}<span>·</span>League of Legends</p>{id ? <iframe className="video-frame" src={`https://www.youtube.com/embed/${id}?autoplay=1&rel=0`} title={video.title} allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowFullScreen /> : <p className="video-unavailable">영상을 재생할 수 없는 링크입니다.</p>}</>}</CenteredDialog>;
+  return <CenteredDialog open={!!video} onClose={onClose} title={video?.title} className="video-modal">{video && <><p className="modal-meta">{formatDate(video.date)}</p>{id ? <iframe className="video-frame" src={`https://www.youtube.com/embed/${id}?autoplay=1&rel=0`} title={video.title} allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowFullScreen /> : <p className="video-unavailable">영상을 재생할 수 없는 링크입니다.</p>}</>}</CenteredDialog>;
 }
 

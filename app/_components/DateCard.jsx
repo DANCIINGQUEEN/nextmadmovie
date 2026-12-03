@@ -6,10 +6,9 @@ export function formatDate(date) {
 }
 export default function DateCard({
   playlist,
-  onSelect,
-  latest
+  onSelect
 }) {
-  return <article className="date-card"><div className="date-card-top"><time dateTime={`${playlist.date.length === 8 ? "20" : ""}${playlist.date}`}>{formatDate(playlist.date)}</time>{latest && <span className="latest-badge">LATEST</span>}<span className="video-count">{playlist.video.length} videos</span></div><div className="video-collection">{playlist.video.map((video, index) => <VideoPill key={`${video.link}-${index}`} video={video} onClick={() => onSelect({
+  return <article className="date-card"><div className="date-card-top"><time dateTime={`${playlist.date.length === 8 ? "20" : ""}${playlist.date}`}>{formatDate(playlist.date)}</time></div><div className="video-collection">{playlist.video.map((video, index) => <VideoPill key={`${video.link}-${index}`} video={video} onClick={() => onSelect({
         ...video,
         date: playlist.date
       })} />)}</div></article>;
