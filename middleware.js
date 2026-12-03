@@ -4,6 +4,8 @@ import { NextResponse } from "next/server";
 const rateLimitMap = new Map();
 const WINDOW_MS = 60 * 1000;
 const MAX_REQUESTS = 60;
+const MAX_TRACKED_IPS = 10_000;
+let nextCleanupAt = 0;
 
 function getClientIp(req) {
   return (
@@ -15,9 +17,19 @@ function getClientIp(req) {
 
 function checkRateLimit(ip) {
   const now = Date.now();
-  const record = rateLimitMap.get(ip);
+  if (now >= nextCleanupAt) {
+    for (const [trackedIp, record] of rateLimitMap) {
+      if (now >= record.windowStart + WINDOW_MS) rateLimitMap.delete(trackedIp);
+    }
+    nextCleanupAt = now + WINDOW_MS;
+  }
 
-  if (!record || now - record.windowStart > WINDOW_MS) {
+  const record = rateLimitMap.get(ip);
+  if (!record && rateLimitMap.size >= MAX_TRACKED_IPS) {
+    return { allowed: false, remaining: 0 };
+  }
+
+  if (!record || now - record.windowStart >= WINDOW_MS) {
     rateLimitMap.set(ip, { count: 1, windowStart: now });
     return { allowed: true, remaining: MAX_REQUESTS - 1 };
   }
