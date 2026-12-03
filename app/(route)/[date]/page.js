@@ -12,7 +12,7 @@ const dateSplit = (date) => {
 
 export async function generateMetadata({ params }) {
   const { date } = await params;
-  if (date === "upload") notFound();
+  if (date === "upload" || date === "edit") notFound();
   const title = `${dateSplit(date)}의 영상들`;
   const desc = `${dateSplit(date)}의 하이라이트`;
   return {
@@ -25,7 +25,7 @@ export async function generateMetadata({ params }) {
 
 export default async function DatePage({ params }) {
   const { date } = await params;
-  if (date === "upload") notFound();
+  if (date === "upload" || date === "edit") notFound();
   const title = `${dateSplit(date)}의 영상들`;
 
   const result = await getPlaylistByDate(date);
